@@ -59,7 +59,7 @@ fn validate_wire_op(op: &WireOp) -> Result<()> {
         }
         if property == "status" {
             match value.as_deref() {
-                Some("pending" | "completed" | "deleted") | None => {}
+                Some("pending" | "completed" | "deleted" | "recurring" | "iterative") | None => {}
                 Some(other) => anyhow::bail!("unsupported status value {other}"),
             }
         }
@@ -233,7 +233,7 @@ fn apply_wire_op_to_task(
             }
             if property == "status" {
                 match value.as_deref() {
-                    Some("pending" | "completed" | "deleted") | None => {}
+                    Some("pending" | "completed" | "deleted" | "recurring" | "iterative") | None => {}
                     Some(other) => anyhow::bail!("unsupported status value {other}"),
                 }
             }
